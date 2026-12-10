@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 2026.12.10
+
+- update CPI-based data through November 2026
+
 ## Version 2026.11.25
 
 - update PCE through October 2026
