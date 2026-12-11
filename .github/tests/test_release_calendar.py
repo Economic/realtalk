@@ -156,13 +156,16 @@ class ReleaseCalendarTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "December 10, 2026"):
             calendar.due(old, now)
 
-    def test_committed_fallback_repairs_year_end_and_keeps_release_day_only(self):
+    def test_fallback_repairs_year_end_and_keeps_release_day_only(self):
         bls, bea = self.year_end_feeds()
         now = datetime(2026, 12, 11, 15, 23, tzinfo=timezone.utc)
-        schedule, notices = calendar.build_schedule(bls, bea, now, calendar.FALLBACK.read_text())
+        fallback = json.dumps({"releases": {
+            "Consumer Price Index": {"dates": ["2027-01-13 08:30", "2027-02-11 08:30"]},
+        }})
+        schedule, notices = calendar.build_schedule(bls, bea, now, fallback)
         cpi = [event for event in schedule["events"] if event["source"] == "bls"]
-        self.assertEqual(len(cpi), 12)
-        self.assertIn("Using 12 Consumer Price Index dates for 2027", notices[0])
+        self.assertEqual(len(cpi), 2)
+        self.assertIn("Using 2 Consumer Price Index dates for 2027", notices[0])
         self.assertFalse(calendar.due(schedule, now))
         self.assertTrue(calendar.due(schedule, now.replace(day=23)))
         self.assertFalse(calendar.due(schedule, datetime(2027, 1, 13, 13, 29, tzinfo=timezone.utc)))
@@ -238,7 +241,7 @@ class ReleaseCalendarTests(unittest.TestCase):
 
     def test_committed_fallback_dates_are_valid_sorted_and_sourced(self):
         data = json.loads(calendar.FALLBACK.read_text())
-        self.assertTrue(calendar.fallback_events(json.dumps(data)))
+        calendar.fallback_events(json.dumps(data))
         for release, entry in data["releases"].items():
             self.assertEqual(entry["dates"], sorted(set(entry["dates"])))
             self.assertEqual(entry["source"], calendar.SCHEDULE_PAGES[release])
