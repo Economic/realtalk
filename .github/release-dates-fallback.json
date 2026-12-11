@@ -1,0 +1,23 @@
+{
+  "about": "Release dates copied by hand from agency schedule pages, as Eastern local times. Calendar refresh uses a release's dates for a year only when the agency feed lists none for that year. See MAINTAINING.md.",
+  "checked": "2026-12-11",
+  "releases": {
+    "Consumer Price Index": {
+      "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "dates": [
+        "2027-01-13 08:30",
+        "2027-02-11 08:30",
+        "2027-03-10 08:30",
+        "2027-04-13 08:30",
+        "2027-05-12 08:30",
+        "2027-06-10 08:30",
+        "2027-07-14 08:30",
+        "2027-08-11 08:30",
+        "2027-09-14 08:30",
+        "2027-10-14 08:30",
+        "2027-11-10 08:30",
+        "2027-12-10 08:30"
+      ]
+    }
+  }
+}
