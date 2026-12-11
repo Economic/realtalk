@@ -31,9 +31,26 @@ Admins can merge their own PRs, but checks must pass.
 
 - **Missing data or failed download:** retry **Draft update** later.
 - **FRED mismatch or unexpected values:** investigate before approving.
-- **Calendar failure:** run **Calendar refresh**, or draft manually.
+- **Calendar failure:** run **Calendar refresh**, or draft manually. If an agency
+  feed is missing next year's dates, follow the fallback steps below.
 - **Publish refused:** follow the error. If `main` changed, draft and review again.
 - **Publish failed after merging:** select **Re-run failed jobs**. If needed,
   run **Tag release** with the merge commit from the failed run's summary.
 - **r-universe delayed:** check its [builds](https://github.com/r-universe/economic/actions)
   or try the [sync button](https://economic.r-universe.dev/packages).
+
+## Missing calendar dates
+
+Calendar refresh warns when a release has fewer than 45 days of dates left.
+If dates are missing from an agency feed but published on its schedule webpage,
+add them to [release-dates-fallback.json](release-dates-fallback.json). Record the
+source page, date checked, and release times as Eastern local times
+(`YYYY-MM-DD HH:MM`). Open and merge a PR, then run **Calendar refresh** on `main`
+to save the added dates. Updating the file alone does not update the saved calendar.
+
+Fallback dates apply only when the feed lists no dates for that release in that
+Eastern calendar year. Once it lists that year, the feed takes precedence over
+the entire fallback year. Refresh notices say which dates were used and which
+entries can be removed. Keep checking the source page for rescheduled dates
+until the feed takes over. Invalid fallback dates fail the refresh and preserve
+the previous saved calendar, as failed downloads do.
