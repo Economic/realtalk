@@ -46,3 +46,29 @@ The maintainer requested adopting productivity_pay_gap PR #39's solution.
    automation tests and workflow linting, and verify official CPI dates.
 3. Inspect commit reviews and run the checkpoint panel. Record findings and
    validation here, push the branch, open a PR, and await its required checks.
+
+## Results
+
+- Added the 12 official 2027 CPI dates, rechecked against the BLS CPI schedule
+  webpage on December 11. Adapted fallback merging, 45-day warnings, notices,
+  and actionable exhaustion errors from productivity_pay_gap PR #39.
+- All 54 offline automation tests pass. New cases cover the December 11
+  exhaustion and recovery, continued BEA builds, feed-year precedence, Eastern
+  year boundaries and daylight saving, preservation on invalid fallback input,
+  warnings, and CLI annotations without corrupting boolean stdout.
+- Real branch Calendar refresh dry run 48815660523 passed. Its artifact contains
+  38 events: 12 CPI dates through December 10, 2027 and 13 dates each for GDP and
+  Personal Income and Outlays through December 22, 2027. The log confirms use
+  of all 12 fallback dates. Save and notify jobs were skipped as intended.
+- Design review 805 passed. Initial checkpoint 812 found a low-severity test
+  maintenance issue: tests depended on the current committed fallback dates.
+  Switched the regression to an independent fixture and allowed removal of all
+  obsolete entries in the committed-file validation. Recorded the fix and closed
+  the job. Final checkpoint 821 passed code, Claude code, design, and security
+  reviewers with no findings. Implementation and fix commit reviews also passed.
+- `git diff --check` passed. Workflow YAML and R/package/pipeline code are
+  unchanged, so no workflow lint or live `tar_make()` was needed. The PR runs
+  the normal package and pkgdown checks.
+- PR: https://github.com/Economic/realtalk/pull/62. Await maintainer review and
+  merge. Then run Calendar refresh on main to update the saved schedule.
+  No saved calendar, package data, tag, or release was changed by this task.
