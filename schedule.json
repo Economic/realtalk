@@ -1,16 +1,6 @@
 {
-  "refreshed_at": "2026-12-21T10:19:31.074818+00:00",
+  "refreshed_at": "2026-12-28T10:19:38.387464+00:00",
   "events": [
-    {
-      "source": "bea",
-      "release": "Gross Domestic Product",
-      "at": "2026-12-23T13:30:00+00:00"
-    },
-    {
-      "source": "bea",
-      "release": "Personal Income and Outlays",
-      "at": "2026-12-23T13:30:00+00:00"
-    },
     {
       "source": "bls",
       "release": "Consumer Price Index",
